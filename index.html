@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillBridge AI</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f8f9fc;
+}
+
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 80px;
+    background:white;
+    box-shadow:0 2px 15px rgba(0,0,0,0.05);
+}
+
+.logo{
+    font-size:28px;
+    font-weight:700;
+    color:#6D5DFC;
+}
+
+.nav-links{
+    display:flex;
+    gap:30px;
+    list-style:none;
+}
+
+.nav-links li{
+    cursor:pointer;
+}
+
+.buttons a{
+    text-decoration:none;
+}
+
+.buttons button{
+    padding:12px 22px;
+    border-radius:10px;
+    border:none;
+    cursor:pointer;
+    font-family:'Poppins',sans-serif;
+    font-weight:600;
+    font-size:15px;
+}
+
+.login{
+    background:white;
+    border:1px solid #6D5DFC;
+    color:#6D5DFC;
+}
+
+.signup{
+    background:#6D5DFC;
+    color:white;
+}
+
+.hero{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:80px;
+    min-height:85vh;
+}
+
+.hero-left{
+    width:55%;
+}
+
+.hero-left h1{
+    font-size:60px;
+    line-height:1.2;
+    margin-bottom:20px;
+}
+
+.hero-left span{
+    color:#6D5DFC;
+}
+
+.hero-left p{
+    color:#666;
+    font-size:18px;
+    margin-bottom:30px;
+}
+
+.hero-buttons a{
+    text-decoration:none;
+}
+
+.hero-buttons button{
+    padding:16px 28px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:16px;
+    font-family:'Poppins',sans-serif;
+    font-weight:600;
+}
+
+.job-btn{
+    background:#6D5DFC;
+    color:white;
+}
+
+.emp-btn{
+    background:white;
+    border:1px solid #6D5DFC;
+    color:#6D5DFC;
+    margin-left:10px;
+}
+
+.hero-note{
+    margin-top:22px;
+    color:#888;
+    font-size:14px;
+}
+
+.hero-right{
+    width:40%;
+}
+
+.value-card{
+    background:white;
+    border-radius:20px;
+    padding:35px;
+    box-shadow:0 15px 30px rgba(0,0,0,0.08);
+}
+
+.value-card h2{
+    font-size:22px;
+    margin-bottom:25px;
+    color:#111827;
+}
+
+.value-item{
+    display:flex;
+    gap:16px;
+    align-items:flex-start;
+    margin-bottom:24px;
+}
+
+.value-item:last-child{
+    margin-bottom:0;
+}
+
+.value-icon{
+    flex-shrink:0;
+    width:48px;
+    height:48px;
+    border-radius:14px;
+    background:#F4F6FF;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:22px;
+}
+
+.value-item h4{
+    font-size:16px;
+    margin-bottom:4px;
+    color:#111827;
+}
+
+.value-item p{
+    font-size:14px;
+    color:#6b7280;
+    line-height:1.5;
+}
+
+.features{
+    padding:80px;
+}
+
+.features h2{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.feature-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+}
+
+.feature-card{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,0.05);
+}
+
+.feature-card h3{
+    margin-top:10px;
+}
+
+.stats{
+    padding:80px;
+    background:white;
+}
+
+.stats-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    text-align:center;
+}
+
+.stats-grid h1{
+    color:#6D5DFC;
+    font-size:50px;
+}
+
+footer{
+    background:#111827;
+    color:white;
+    text-align:center;
+    padding:25px;
+}
+
+.feedback-section{padding:70px 80px;text-align:center;background:#f4f2ff}.feedback-list{max-width:950px;margin:25px auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;text-align:left}.feedback-card{background:#fff;border-radius:14px;padding:18px;box-shadow:0 5px 18px rgba(0,0,0,.06)}.feedback-card .rating{color:#f59e0b;font-size:18px}.view-feedback-btn{background:#6D5DFC;color:#fff;border:0;border-radius:10px;padding:13px 24px;font-weight:600;cursor:pointer}
+</style>
+
+</head>
+
+<body>
+
+<nav class="navbar">
+
+<div class="logo">
+SkillBridge AI
+</div>
+
+<ul class="nav-links">
+<li><a href="index.html" style="color:#111827;text-decoration:none;">Home</a></li>
+<li>Jobs</li>
+<li>Employers</li>
+<li>About</li>
+</ul>
+
+<div class="buttons">
+<a href="login.html"><button class="login">Login</button></a>
+<a href="register.html"><button class="signup">Sign Up</button></a>
+</div>
+
+</nav>
+
+<section class="hero">
+
+<div class="hero-left">
+
+<h1>
+Find Jobs That Match Your
+<span>Skills</span>
+</h1>
+
+<p>
+AI-powered career matching that connects job seekers and employers
+through intelligent, skill-based recommendations.
+</p>
+
+<div class="hero-buttons">
+<a href="register.html"><button class="job-btn">Get Started Free</button></a>
+<a href="login.html"><button class="emp-btn">Login to Your Account</button></a>
+</div>
+
+<p class="hero-note">
+Whether you're hiring or job hunting, SkillBridge AI gets you there faster.
+</p>
+
+</div>
+
+<div class="hero-right">
+
+<div class="value-card">
+
+<h2>Why Choose SkillBridge AI?</h2>
+
+<div class="value-item">
+<div class="value-icon">🎯</div>
+<div>
+<h4>Smart Job Matching</h4>
+<p>Our AI scores every vacancy against your skills, salary
+expectations, and location so you always see the best fit first.</p>
+</div>
+</div>
+
+<div class="value-item">
+<div class="value-icon">🏢</div>
+<div>
+<h4>Verified Employers</h4>
+<p>Every vacancy is posted directly by a registered employer, so
+you're always applying to genuine, active openings.</p>
+</div>
+</div>
+
+<div class="value-item">
+<div class="value-icon">⚡</div>
+<div>
+<h4>Instant Application Updates</h4>
+<p>Track every application in one place and get notified the
+moment an employer selects or reviews you.</p>
+</div>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="features">
+
+<h2>How It Works</h2>
+
+<div class="feature-grid">
+
+<div class="feature-card">
+<h3>🎤 Enter Skills</h3>
+<p>Tell us about your experience.</p>
+</div>
+
+<div class="feature-card">
+<h3>🧠 AI Analysis</h3>
+<p>AI extracts your skills automatically.</p>
+</div>
+
+<div class="feature-card">
+<h3>🎯 Smart Matching</h3>
+<p>Find jobs matching your profile.</p>
+</div>
+
+<div class="feature-card">
+<h3>📞 Contact Employer</h3>
+<p>Get contact details instantly.</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="stats">
+
+<div class="stats-grid">
+
+<div>
+<h1>500+</h1>
+<p>Jobs</p>
+</div>
+
+<div>
+<h1>100+</h1>
+<p>Employers</p>
+</div>
+
+<div>
+<h1>1000+</h1>
+<p>Job Seekers</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="feedback-section" id="feedbacks"><h2>What Our Users Say</h2><p>Real feedback from the SkillBridge AI community.</p><button class="view-feedback-btn" onclick="loadFeedbacks()">View Feedbacks</button><div id="feedbackList" class="feedback-list"></div></section>
+<footer>
+© 2026 SkillBridge AI
+</footer>
+
+<script>async function loadFeedbacks(){const box=document.getElementById('feedbackList');box.innerHTML='<p>Loading feedbacks...</p>';try{const r=await fetch('http://127.0.0.1:8000/feedback');const data=await r.json();if(!data.length){box.innerHTML='<p>No feedback yet. Be the first to share your experience!</p>';return;}box.innerHTML=data.map(f=>`<div class="feedback-card"><b>${f.full_name||'SkillBridge User'}</b><div class="rating">${'★'.repeat(f.rating)}${'☆'.repeat(5-f.rating)} ${f.emoji||''}</div><p>${f.comment||'No written comment.'}</p></div>`).join('')}catch(e){box.innerHTML='<p>Unable to load feedbacks right now.</p>'}}</script>
+</body>
+</html>

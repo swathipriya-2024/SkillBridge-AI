@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+mysql-connector-python
+pydantic
+google-genai>=1.0.0
+python-dotenv
+certifi
+httpx

@@ -1,0 +1,21 @@
+VACANCY FIX
+
+The problem was also in the frontend refresh:
+after selecting a candidate, only Applications Received was reloaded.
+My Posted Vacancies continued displaying the old value.
+
+This version fixes BOTH backend and frontend:
+
+SELECTED
+- Deletes selected application
+- Atomically subtracts 1 from vacancies in MySQL
+- Reads back the real remaining value
+- Refreshes My Posted Vacancies immediately
+- If remaining vacancies = 0, deletes remaining applications and deletes the job post
+- Refreshes the page section so the deleted job disappears
+
+NOT SELECTED
+- Deletes only that application
+- Does not change vacancies
+
+Browser cache busting was added to use the new script automatically.

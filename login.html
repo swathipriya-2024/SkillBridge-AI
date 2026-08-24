@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SkillBridge AI Login</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#4F46E5,#7C3AED,#3B82F6);
+}
+
+.container{
+    width:1000px;
+    max-width:95%;
+    background:white;
+    border-radius:25px;
+    overflow:hidden;
+    display:flex;
+    box-shadow:0 15px 40px rgba(0,0,0,0.2);
+}
+
+.left{
+    flex:1;
+    background:linear-gradient(135deg,#4F46E5,#7C3AED);
+    color:white;
+    padding:60px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.left h1{
+    font-size:48px;
+    margin-bottom:20px;
+}
+
+.left p{
+    line-height:1.8;
+    font-size:16px;
+}
+
+.right{
+    flex:1;
+    padding:50px;
+    display:flex;
+    align-items:center;
+}
+
+.form-box{
+    width:100%;
+}
+
+.form-box h2{
+    font-size:34px;
+    margin-bottom:25px;
+    color:#333;
+}
+
+.input-group{
+    margin-bottom:20px;
+}
+
+.input-group label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:500;
+}
+
+.input-group input{
+    width:100%;
+    padding:14px;
+    border:1px solid #ddd;
+    border-radius:10px;
+    outline:none;
+}
+
+.input-group input:focus{
+    border-color:#4F46E5;
+}
+
+.login-btn{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    background:#4F46E5;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.login-btn:hover{
+    background:#4338CA;
+}
+
+.register-link{
+    text-align:center;
+    margin-top:20px;
+}
+
+.register-link a{
+    text-decoration:none;
+    color:#4F46E5;
+    font-weight:600;
+}
+
+.forgot-link{
+    text-align:center;
+    margin-top:12px;
+}
+
+.forgot-link a{
+    text-decoration:none;
+    color:#6b7280;
+    font-weight:500;
+    font-size:14px;
+    cursor:pointer;
+}
+
+.forgot-link a:hover{
+    color:#4F46E5;
+    text-decoration:underline;
+}
+
+.modal-overlay{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(15,23,42,.55);
+    z-index:2000;
+    align-items:center;
+    justify-content:center;
+}
+
+.modal-overlay.is-open{
+    display:flex;
+}
+
+.modal-card{
+    background:white;
+    width:min(420px,92vw);
+    border-radius:20px;
+    padding:35px;
+    box-shadow:0 20px 50px rgba(0,0,0,.25);
+}
+
+.modal-card h2{
+    font-size:26px;
+    margin-bottom:8px;
+    color:#333;
+}
+
+.modal-subtitle{
+    color:#6b7280;
+    font-size:14px;
+    margin-bottom:22px;
+    line-height:1.5;
+}
+
+.modal-actions{
+    display:flex;
+    gap:10px;
+    margin-top:10px;
+}
+
+.modal-actions .login-btn{
+    flex:1;
+}
+
+.modal-cancel-btn{
+    flex:1;
+    padding:15px;
+    border:1px solid #ddd;
+    border-radius:10px;
+    background:white;
+    color:#333;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.modal-cancel-btn:hover{
+    background:#f4f6f9;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="left">
+        <h1>SkillBridge AI</h1>
+
+        <p>
+            AI Powered Job Matching Platform.
+            Connect job seekers and employers through
+            intelligent skill-based recommendations.
+        </p>
+    </div>
+
+    <div class="right">
+
+        <div class="form-box">
+
+            <h2>Login</h2>
+
+            <div class="input-group">
+                <label>Email</label>
+                <input type="email"
+                       id="email"
+                       placeholder="Enter Email">
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password"
+                       id="password"
+                       placeholder="Enter Password">
+            </div>
+
+            <button class="login-btn"
+                    onclick="login()">
+                Login
+            </button>
+
+            <div class="register-link">
+                Don't have an account?
+                <a href="register.html">Register</a>
+            </div>
+
+            <div class="forgot-link">
+                <a onclick="openForgotPassword()">Forgot password?</a>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="modal-overlay" id="forgotPasswordModal">
+
+    <div class="modal-card">
+
+        <h2>Reset Password</h2>
+        <p class="modal-subtitle">
+            Enter the email and phone number linked to your account,
+            then choose a new password.
+        </p>
+
+        <div class="input-group">
+            <label>Email</label>
+            <input type="email"
+                   id="resetEmail"
+                   placeholder="Enter Email">
+        </div>
+
+        <div class="input-group">
+            <label>New Password</label>
+            <input type="password"
+                   id="resetNewPassword"
+                   placeholder="Enter New Password">
+        </div>
+
+        <div class="input-group">
+            <label>Confirm New Password</label>
+            <input type="password"
+                   id="resetConfirmPassword"
+                   placeholder="Confirm New Password">
+        </div>
+
+        <div class="modal-actions">
+            <button class="modal-cancel-btn" onclick="closeForgotPassword()">Cancel</button>
+            <button class="login-btn" onclick="resetPassword()">Reset Password</button>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="js/script.js?v=vacancy-sync-20260821"></script>
+
+</body>
+</html>

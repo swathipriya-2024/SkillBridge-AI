@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillBridge AI - Register</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#6D5DFC,#8B7CFF);
+}
+
+.container{
+    width:1000px;
+    max-width:95%;
+    background:white;
+    border-radius:25px;
+    overflow:hidden;
+    display:flex;
+    box-shadow:0 15px 40px rgba(0,0,0,0.15);
+}
+
+.left{
+    flex:1;
+    background:linear-gradient(135deg,#6D5DFC,#8B7CFF);
+    color:white;
+    padding:60px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.left h1{
+    font-size:45px;
+    margin-bottom:20px;
+}
+
+.left p{
+    line-height:1.8;
+    font-size:16px;
+}
+
+.right{
+    flex:1;
+    padding:50px;
+}
+
+.right h2{
+    font-size:32px;
+    margin-bottom:25px;
+    color:#333;
+}
+
+.input-group{
+    margin-bottom:18px;
+}
+
+.input-group label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:500;
+}
+
+.input-group input,
+.input-group select{
+    width:100%;
+    padding:14px;
+    border:1px solid #ddd;
+    border-radius:10px;
+    outline:none;
+}
+
+.input-group input:focus,
+.input-group select:focus{
+    border-color:#6D5DFC;
+}
+
+.register-btn{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    background:#6D5DFC;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+.register-btn:hover{
+    background:#5847f5;
+}
+
+.login-link{
+    text-align:center;
+    margin-top:20px;
+}
+
+.login-link a{
+    text-decoration:none;
+    color:#6D5DFC;
+    font-weight:600;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="left">
+        <h1>SkillBridge AI</h1>
+
+        <p>
+            Join SkillBridge AI and connect job seekers with employers
+            using intelligent AI-powered matching.
+        </p>
+    </div>
+
+    <div class="right">
+
+        <h2>Create Account</h2>
+
+        <div class="input-group">
+            <label>Full Name</label>
+            <input type="text" id="full_name" placeholder="Enter Full Name">
+        </div>
+
+        <div class="input-group">
+            <label>Email</label>
+            <input type="email" id="email" placeholder="Enter Email">
+        </div>
+
+        <div class="input-group">
+            <label>Phone Number</label>
+            <input type="text" id="phone" placeholder="Enter Phone Number">
+        </div>
+
+        <div class="input-group">
+            <label>Password</label>
+            <input type="password" id="password" placeholder="Enter Password">
+        </div>
+
+        <div class="input-group">
+            <label>Role</label>
+            <select id="role">
+                <option value="jobseeker">Job Seeker</option>
+                <option value="employer">Employer</option>
+            </select>
+        </div>
+
+        <button class="register-btn" onclick="register()">
+            Register
+        </button>
+
+        <div class="login-link">
+            Already have an account?
+            <a href="login.html">Login</a>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="js/script.js?v=vacancy-sync-20260821"></script>
+
+</body>
+</html>

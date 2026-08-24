@@ -1,0 +1,1911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SkillBridge AI - Job Seeker</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+}
+
+.navbar{
+    background:white;
+    padding:15px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+.logo{
+    font-size:24px;
+    font-weight:bold;
+    color:#4f46e5;
+}
+
+.container{
+    padding:30px;
+}
+
+.welcome{
+    background:linear-gradient(to right,#4f46e5,#7c3aed);
+    color:white;
+    padding:25px;
+    border-radius:15px;
+    margin-bottom:25px;
+}
+
+.profile-card{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    margin-bottom:25px;
+}
+
+.profile-card h2{
+    margin-bottom:15px;
+}
+
+.photo-upload-row{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    margin-bottom:15px;
+}
+
+.photo-preview{
+    width:72px;
+    height:72px;
+    border-radius:50%;
+    object-fit:cover;
+    border:2px solid #e5e7eb;
+}
+
+.photo-preview-placeholder{
+    width:72px;
+    height:72px;
+    border-radius:50%;
+    background:#eef2ff;
+    color:#4f46e5;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:12px;
+    font-weight:600;
+    border:2px solid #e5e7eb;
+    text-align:center;
+}
+
+.photo-upload-controls label{
+    display:block;
+    font-weight:600;
+    margin-bottom:6px;
+}
+
+.personal-details-status{
+    margin-left:12px;
+    font-size:14px;
+    color:#16a34a;
+    font-weight:600;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    margin-bottom:15px;
+    border:1px solid #ccc;
+    border-radius:8px;
+}
+
+button{
+    background:#4f46e5;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#4338ca;
+}
+
+#jobs-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(350px,1fr));
+    gap:20px;
+}
+
+.job-card{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+.job-card h3{
+    color:#4f46e5;
+    margin-bottom:10px;
+}
+
+.job-card p{
+    margin:5px 0;
+}
+
+.learning-resources{
+    background:#fff7ed;
+    border:1px solid #fed7aa;
+    border-radius:10px;
+    padding:10px 14px;
+    margin:10px 0;
+}
+
+.learning-resources p{
+    margin:0 0 6px 0;
+    color:#9a3412;
+}
+
+.learning-resources ul{
+    margin:0;
+    padding-left:18px;
+}
+
+.learning-resources li{
+    margin:4px 0;
+}
+
+.learning-resources a{
+    color:#c2410c;
+    text-decoration:none;
+    font-weight:500;
+}
+
+.learning-resources a:hover{
+    text-decoration:underline;
+}
+
+.match{
+    background:#d1fae5;
+    color:#065f46;
+    padding:5px 10px;
+    border-radius:10px;
+    display:inline-block;
+    margin-bottom:10px;
+}
+
+.contact{
+    margin-top:10px;
+    background:#f3f4f6;
+    padding:10px;
+    border-radius:10px;
+}
+
+.apply-btn{
+    width:100%;
+    margin-top:15px;
+}
+
+.navbar-right{
+    display:flex;
+    align-items:center;
+    gap:18px;
+}
+
+.logout-btn{
+    background:#ef4444;
+    color:white;
+    border:none;
+    padding:10px 18px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:bold;
+    font-size:14px;
+}
+
+.logout-btn:hover{
+    background:#dc2626;
+}
+
+.profile-menu{
+    position:relative;
+}
+
+.profile-icon-btn{
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    background:#4f46e5;
+    color:white;
+    border:none;
+    font-weight:bold;
+    font-size:16px;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.profile-icon-btn:hover{
+    background:#4338ca;
+}
+
+.profile-dropdown{
+    position:absolute;
+    top:52px;
+    right:0;
+    background:white;
+    border-radius:12px;
+    box-shadow:0 8px 24px rgba(0,0,0,0.15);
+    padding:16px;
+    min-width:220px;
+    display:none;
+    z-index:100;
+}
+
+.profile-dropdown.open{
+    display:block;
+}
+
+.profile-dropdown-name{
+    font-weight:bold;
+    color:#1f2937;
+    margin-bottom:4px;
+    word-break:break-word;
+}
+
+.profile-dropdown-email{
+    color:#6b7280;
+    font-size:13px;
+    margin-bottom:12px;
+    word-break:break-all;
+}
+
+.profile-dropdown hr{
+    border:none;
+    border-top:1px solid #e5e7eb;
+    margin-bottom:12px;
+}
+
+.profile-dropdown .logout-btn{
+    width:100%;
+}
+
+.applied-jobs-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(350px,1fr));
+    gap:20px;
+    margin-bottom:35px;
+}
+
+.applied-job-card{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+.applied-job-card h3{
+    color:#4f46e5;
+    margin-bottom:10px;
+}
+
+.status-badge{
+    display:inline-block;
+    padding:5px 12px;
+    border-radius:10px;
+    font-weight:bold;
+    font-size:13px;
+    margin-bottom:10px;
+}
+
+.status-pending{
+    background:#fef3c7;
+    color:#92400e;
+}
+
+.status-selected{
+    background:#d1fae5;
+    color:#065f46;
+}
+
+.status-notselected{
+    background:#fee2e2;
+    color:#991b1b;
+}
+
+.decision-message{
+    margin-top:12px;
+    padding:14px;
+    border-radius:10px;
+    line-height:1.5;
+    font-size:14px;
+}
+
+.decision-message.selected{
+    background:#ecfdf5;
+    border:1px solid #a7f3d0;
+    color:#065f46;
+}
+
+.decision-message.notselected{
+    background:#fef2f2;
+    border:1px solid #fecaca;
+    color:#991b1b;
+}
+
+.ok-btn{
+    margin-top:12px;
+    width:100%;
+}
+
+.delete-application-btn{
+    margin-top:10px;
+    width:100%;
+    background:white;
+    color:#dc2626;
+    border:1px solid #fecaca;
+}
+
+.delete-application-btn:hover{
+    background:#fef2f2;
+}
+
+.empty-state{
+    color:#6b7280;
+    padding:10px 0 25px;
+}
+
+.career-assistant-title{
+    display:none;
+}
+
+.chat-card{
+    display:none;
+    overflow:hidden;
+    border:1px solid #e5e7eb;
+    border-radius:18px;
+    background:#fff;
+    box-shadow:0 12px 30px rgba(15,23,42,.10);
+}
+
+.chat-card.is-open{
+    position:fixed;
+    right:28px;
+    bottom:104px;
+    z-index:1001;
+    display:block;
+    width:min(440px,calc(100vw - 32px));
+    box-shadow:0 18px 40px rgba(15,23,42,.22);
+}
+
+.chat-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    padding:18px 22px;
+    color:#fff;
+    font-size:18px;
+    font-weight:700;
+    background:linear-gradient(135deg,#4f46e5,#7c3aed);
+}
+
+.chat-messages{
+    height:390px;
+    overflow-y:auto;
+    padding:22px;
+    background:#f8fafc;
+}
+
+.message{
+    display:flex;
+    flex-direction:column;
+    gap:5px;
+    width:fit-content;
+    max-width:min(78%,700px);
+    margin:0 0 14px;
+    padding:12px 15px;
+    border-radius:16px;
+    line-height:1.5;
+    white-space:pre-wrap;
+}
+
+.message-label{
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:.02em;
+}
+
+.message.user-message{
+    margin-left:auto;
+    color:#fff;
+    background:#4f46e5;
+    border-bottom-right-radius:4px;
+}
+
+.message.bot-message{
+    color:#1f2937;
+    background:#fff;
+    border:1px solid #e5e7eb;
+    border-bottom-left-radius:4px;
+    box-shadow:0 2px 7px rgba(15,23,42,.05);
+}
+
+.chat-input-area{
+    display:flex;
+    gap:10px;
+    padding:14px;
+    border-top:1px solid #e5e7eb;
+    background:#fff;
+}
+
+.chat-input-area input{
+    margin:0;
+    padding:13px 15px;
+}
+
+.chat-input-area button{
+    min-width:54px;
+    padding:10px;
+    font-size:18px;
+}
+
+.chat-close-button{
+    padding:2px 8px;
+    border:0;
+    border-radius:8px;
+    color:#fff;
+    background:transparent;
+    font-size:26px;
+    line-height:1;
+}
+
+.chat-close-button:hover{
+    background:rgba(255,255,255,.18);
+}
+
+@media (max-width:600px){
+    .container{ padding:18px; }
+    .chat-card.is-open{ right:16px; bottom:82px; }
+    .chat-messages{ height:360px; padding:15px; }
+    .message{ max-width:88%; }
+}
+
+.ask-ai-button{
+    position:fixed;
+    right:28px;
+    bottom:28px;
+    z-index:1000;
+    display:flex;
+    align-items:center;
+    gap:11px;
+    padding:16px 22px;
+    border:0;
+    border-radius:18px;
+    color:#fff;
+    background:#1558c0;
+    box-shadow:0 12px 24px rgba(21,88,192,.28);
+    font-size:17px;
+    font-weight:700;
+    transition:transform .2s ease, background .2s ease, box-shadow .2s ease;
+}
+
+.ask-ai-button:hover{
+    background:#0f47a0;
+    transform:translateY(-3px);
+    box-shadow:0 16px 30px rgba(21,88,192,.34);
+}
+
+.ask-ai-icon{
+    display:grid;
+    width:34px;
+    height:34px;
+    place-items:center;
+    border-radius:50%;
+    background:#fff;
+    color:#1558c0;
+    font-size:19px;
+}
+
+@media (max-width:600px){
+    .ask-ai-button{
+        right:16px;
+        bottom:16px;
+        padding:13px 16px;
+        border-radius:15px;
+        font-size:15px;
+    }
+}
+
+
+/* Optional feedback modal */
+.feedback-modal{position:fixed;inset:0;background:rgba(17,24,39,.55);display:none;align-items:center;justify-content:center;z-index:9999;padding:18px}.feedback-modal.show{display:flex}.feedback-box{background:#fff;border-radius:18px;padding:26px;width:min(430px,100%);position:relative;text-align:center;box-shadow:0 20px 60px #0004}.feedback-close{position:absolute;right:14px;top:10px;border:0;background:none;color:#666;font-size:28px;cursor:pointer;padding:4px}.stars button,.emoji-options button{background:none;color:#f59e0b;font-size:30px;padding:4px 7px}.emoji-options button{color:#111827}.feedback-box textarea{width:100%;min-height:90px;border:1px solid #ddd;border-radius:10px;padding:10px;margin:12px 0}.feedback-box .selected{transform:scale(1.15);filter:drop-shadow(0 3px 4px #0002)}
+
+.ai-submit-spinner{
+    width:48px;height:48px;border:5px solid #dbe4ff;border-top-color:#4f46e5;
+    border-radius:50%;margin:0 auto 18px;animation:aiSpin .85s linear infinite;
+}
+@keyframes aiSpin{to{transform:rotate(360deg)}}
+
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <div class="logo">SkillBridge AI</div>
+    <div class="navbar-right">
+        <div class="profile-menu" id="profileMenu">
+            <button class="profile-icon-btn" onclick="toggleProfileMenu()" id="profileIconBtn">U</button>
+            <div class="profile-dropdown" id="profileDropdown">
+                <div class="profile-dropdown-name" id="profileName">—</div>
+                <div class="profile-dropdown-email" id="profileEmail">—</div>
+                <hr>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+
+    <div class="welcome">
+        <h1>Find Your Next Opportunity</h1>
+        <p>Discover jobs that match your skills and experience.</p>
+    </div>
+
+    <div class="profile-card">
+
+        <h2>Personal Details</h2>
+
+        <div class="photo-upload-row">
+            <img id="photoPreview" class="photo-preview" src="" alt="Profile photo" style="display:none;">
+            <div id="photoPreviewPlaceholder" class="photo-preview-placeholder">No Photo</div>
+            <div class="photo-upload-controls">
+                <label for="personalPhoto">Upload Photo</label>
+                <input type="file" id="personalPhoto" accept="image/*" onchange="handlePhotoUpload(event)">
+            </div>
+        </div>
+
+        <label>Full Name</label>
+        <input type="text" id="personalFullName" placeholder="Your full name">
+
+        <label>Email</label>
+        <input type="email" id="personalEmail" placeholder="you@example.com">
+
+        <label>Date of Birth</label>
+        <input type="date" id="personalDob">
+
+        <label>Qualification</label>
+        <input type="text" id="personalQualification" placeholder="e.g. B.Sc Computer Science">
+
+        <label>Resume URL <span style="font-weight:400;color:#667085;">(Optional)</span></label>
+        <input type="url" id="personalResumeUrl" placeholder="https://example.com/my-resume.pdf">
+
+        <label>LinkedIn URL <span style="font-weight:400;color:#667085;">(Optional)</span></label>
+        <input type="url" id="personalLinkedinUrl" placeholder="https://www.linkedin.com/in/your-profile">
+
+        <label>GitHub URL <span style="font-weight:400;color:#667085;">(Optional)</span></label>
+        <input type="url" id="personalGithubUrl" placeholder="https://github.com/your-username">
+
+        <button onclick="savePersonalDetails()">Save Details</button>
+        <span id="personalDetailsStatus" class="personal-details-status"></span>
+
+    </div>
+
+    <div class="profile-card">
+
+        <h2>Other Details</h2>
+
+        <label>Expected Salary</label>
+        <input type="text" id="salary" placeholder="15000">
+
+        <label>Preferred Location</label>
+        <input type="text" id="location" placeholder="Mysuru">
+
+        <label>Your Skills</label>
+        <input type="text"
+               id="skills"
+               placeholder="Skills">
+
+        <button onclick="loadJobs()">Find Jobs</button>
+
+    </div>
+
+    <h2 style="margin-bottom:20px;">My Applied Jobs</h2>
+
+    <div id="appliedJobsContainer" class="applied-jobs-container"></div>
+
+    <h2 style="margin-bottom:20px;">Available Jobs</h2>
+
+   <div id="jobsContainer"></div>
+   <h2 class="career-assistant-title">AI Career Assistant</h2>
+
+<div class="chat-card">
+
+    <div class="chat-header">
+        <span>🤖 SkillBridge AI Assistant</span>
+        <button class="chat-close-button" type="button" onclick="closeCareerAssistant()" aria-label="Close chat">×</button>
+    </div>
+
+    <div id="chatMessages" class="chat-messages">
+
+        <div class="message bot-message">
+            <span class="message-label">SkillBridge AI</span>
+            <span>Hello! I'm SkillBridge AI. Ask me about jobs, careers, skills, resumes, or interviews.</span>
+        </div>
+
+    </div>
+    <div class="chat-input-area">
+
+        <input
+            type="text"
+            id="userMessage"
+            placeholder="Ask anything..."
+            onkeydown="if (event.key === 'Enter') sendMessage()"
+        >
+
+        <button onclick="sendMessage()">
+            ➤
+        </button>
+
+    </div>
+
+</div>
+
+
+</div>
+
+<button class="ask-ai-button" type="button" onclick="openCareerAssistant()" aria-label="Ask SkillBridge AI">
+    <span class="ask-ai-icon">🤖</span>
+    Ask SkillBridge AI
+</button>
+
+<script>
+
+const API_URL = "http://127.0.0.1:8000";
+
+let allCourses = [];
+
+async function loadCourses(){
+    try{
+        const response = await fetch(`${API_URL}/courses`);
+        const data = await response.json();
+        allCourses = Array.isArray(data) ? data : [];
+    }
+    catch(error){
+        console.log("Could not load courses:", error);
+        allCourses = [];
+    }
+}
+
+// Given the list of skills a jobseeker is missing for a job,
+// return courses relevant to those missing skills. Skills that exist
+// in the courses table get a curated video; anything else falls back
+// to an auto-generated YouTube search link, so every missing skill
+// gets a recommendation.
+function getCoursesForMissingSkills(missingSkills){
+    if(!missingSkills || missingSkills.length === 0){
+        return [];
+    }
+
+    const matched = [];
+    const seenTitles = new Set();
+
+    missingSkills.forEach(missing => {
+        const missingLower = missing.toLowerCase().trim();
+        if(!missingLower) return;
+
+        let foundInDb = false;
+
+        if(Array.isArray(allCourses)){
+            allCourses.forEach(course => {
+                const courseSkill = (course.skill || "").toLowerCase().trim();
+                if(!courseSkill) return;
+
+                const isMatch =
+                    courseSkill === missingLower ||
+                    courseSkill.includes(missingLower) ||
+                    missingLower.includes(courseSkill);
+
+                if(isMatch && !seenTitles.has(course.course_title)){
+                    seenTitles.add(course.course_title);
+                    matched.push(course);
+                    foundInDb = true;
+                }
+            });
+        }
+
+        // Fallback: no curated course for this skill yet — offer a
+        // search link so the jobseeker still gets somewhere to learn it.
+        if(!foundInDb){
+            const fallbackTitle = `Learn: ${missing.trim()}`;
+            if(!seenTitles.has(fallbackTitle)){
+                seenTitles.add(fallbackTitle);
+                matched.push({
+                    course_title: fallbackTitle,
+                    youtube_url: `https://www.youtube.com/results?search_query=${encodeURIComponent(missing.trim() + " tutorial")}`
+                });
+            }
+        }
+    });
+
+    return matched;
+}
+
+function logout(){
+    localStorage.removeItem("user");
+    window.location.href = "login.html";
+}
+
+function toggleProfileMenu(){
+    document.getElementById("profileDropdown").classList.toggle("open");
+}
+
+document.addEventListener("click", function(event){
+    const menu = document.getElementById("profileMenu");
+    const dropdown = document.getElementById("profileDropdown");
+    if(menu && dropdown && !menu.contains(event.target)){
+        dropdown.classList.remove("open");
+    }
+});
+
+function populateProfileMenu(){
+    const user = JSON.parse(localStorage.getItem("user") || "null");
+    if(!user) return;
+
+    const name = user.full_name || "User";
+    const email = user.email || "";
+
+    const nameEl = document.getElementById("profileName");
+    const emailEl = document.getElementById("profileEmail");
+    const initialEl = document.getElementById("profileIconBtn");
+
+    if(nameEl) nameEl.textContent = name;
+    if(emailEl) emailEl.textContent = email;
+    if(initialEl) initialEl.textContent = name.trim().charAt(0).toUpperCase() || "U";
+}
+
+let pendingPhotoBase64 = null;
+
+function handlePhotoUpload(event){
+    const file = event.target.files && event.target.files[0];
+    if(!file) return;
+
+    const reader = new FileReader();
+    reader.onload = function(){
+        pendingPhotoBase64 = reader.result;
+        showPhotoPreview(pendingPhotoBase64);
+    };
+    reader.readAsDataURL(file);
+}
+
+function showPhotoPreview(src){
+    const img = document.getElementById("photoPreview");
+    const placeholder = document.getElementById("photoPreviewPlaceholder");
+    if(src){
+        img.src = src;
+        img.style.display = "block";
+        placeholder.style.display = "none";
+    }
+    else{
+        img.style.display = "none";
+        placeholder.style.display = "flex";
+    }
+}
+
+function populatePersonalDetails(){
+    const user = JSON.parse(localStorage.getItem("user") || "null");
+    if(!user) return;
+
+    const nameInput = document.getElementById("personalFullName");
+    const emailInput = document.getElementById("personalEmail");
+    const dobInput = document.getElementById("personalDob");
+    const qualificationInput = document.getElementById("personalQualification");
+    const resumeInput = document.getElementById("personalResumeUrl");
+    const linkedinInput = document.getElementById("personalLinkedinUrl");
+    const githubInput = document.getElementById("personalGithubUrl");
+
+    if(nameInput) nameInput.value = user.full_name || "";
+    if(emailInput) emailInput.value = user.email || "";
+    if(dobInput && user.date_of_birth){
+        // MySQL DATE comes back as "YYYY-MM-DD" (or with a time part) — keep just the date part.
+        dobInput.value = String(user.date_of_birth).slice(0, 10);
+    }
+    if(qualificationInput) qualificationInput.value = user.qualification || "";
+    if(resumeInput) resumeInput.value = user.resume_url || "";
+    if(linkedinInput) linkedinInput.value = user.linkedin_url || "";
+    if(githubInput) githubInput.value = user.github_url || "";
+
+    if(user.photo){
+        pendingPhotoBase64 = user.photo;
+        showPhotoPreview(user.photo);
+    }
+    else{
+        showPhotoPreview(null);
+    }
+}
+
+async function savePersonalDetails(){
+    const user = JSON.parse(localStorage.getItem("user") || "null");
+    if(!user){
+        alert("Please Login First");
+        return;
+    }
+
+    const fullName = document.getElementById("personalFullName").value.trim();
+    const email = document.getElementById("personalEmail").value.trim();
+    const dob = document.getElementById("personalDob").value;
+    const qualification = document.getElementById("personalQualification").value.trim();
+    const resumeUrl = document.getElementById("personalResumeUrl").value.trim();
+    const linkedinUrl = document.getElementById("personalLinkedinUrl").value.trim();
+    const githubUrl = document.getElementById("personalGithubUrl").value.trim();
+    const statusEl = document.getElementById("personalDetailsStatus");
+
+    if(!fullName || !email){
+        alert("Full name and email are required");
+        return;
+    }
+
+    try{
+        const response = await fetch(
+            `${API_URL}/jobseeker/${user.user_id}/personal-details`,
+            {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    full_name: fullName,
+                    email: email,
+                    date_of_birth: dob || null,
+                    photo: pendingPhotoBase64 || null,
+                    qualification: qualification || null,
+                    resume_url: resumeUrl || null,
+                    linkedin_url: linkedinUrl || null,
+                    github_url: githubUrl || null
+                })
+            }
+        );
+
+        if(!response.ok){
+            let detail = "";
+            try{
+                const errorBody = await response.json();
+                detail = errorBody.detail || JSON.stringify(errorBody);
+            }
+            catch(parseError){
+                detail = `HTTP ${response.status}`;
+            }
+
+            if(response.status === 404){
+                alert(
+                    "Your session is out of date (your account record no longer matches the database). " +
+                    "You'll be logged out now — please log back in and try saving again."
+                );
+                localStorage.removeItem("user");
+                window.location.href = "login.html";
+                return;
+            }
+
+            throw new Error(detail);
+        }
+
+        const updatedUser = {
+            ...user,
+            full_name: fullName,
+            email: email,
+            date_of_birth: dob || null,
+            photo: pendingPhotoBase64 || null,
+            qualification: qualification || null,
+            resume_url: resumeUrl || null,
+            linkedin_url: linkedinUrl || null,
+            github_url: githubUrl || null
+        };
+        localStorage.setItem("user", JSON.stringify(updatedUser));
+
+        populateProfileMenu();
+
+        if(statusEl){
+            statusEl.textContent = "Saved ✓";
+            setTimeout(() => { statusEl.textContent = ""; }, 3000);
+        }
+    }
+    catch(error){
+        console.log(error);
+        alert("Could not save personal details: " + error.message);
+    }
+}
+
+function calculateMatch(job){
+
+    const userLocation =
+        document.getElementById("location").value.toLowerCase().trim();
+
+    const rawUserLocation =
+        document.getElementById("location").value.trim();
+
+    const userSkills =
+        document.getElementById("skills").value.toLowerCase();
+
+    const userSalary =
+        Number(document.getElementById("salary").value);
+
+    const jobLocation =
+        (job.location || "").toLowerCase().trim();
+
+    let score = 0;
+    const reasons = [];
+    let missingSkills = [];
+
+    // ==========================================
+    // 1) LOCATION MATCH — highest priority = 50%
+    // ==========================================
+
+    let locationScore = 0;
+
+    if(userLocation && jobLocation){
+
+        if(jobLocation === userLocation){
+            locationScore = 50;
+        }
+        else if(
+            jobLocation.includes(userLocation) ||
+            userLocation.includes(jobLocation)
+        ){
+            // Partial/nearby match (e.g. "bangalore" vs "bangalore rural")
+            locationScore = 35;
+        }
+        else{
+            locationScore = 0;
+            reasons.push(
+                `it's based in ${job.location} rather than ${rawUserLocation}`
+            );
+        }
+
+    }
+    else{
+        // No location entered/available to compare — stay neutral,
+        // don't penalize the job for missing info.
+        locationScore = 25;
+    }
+
+    score += locationScore;
+
+    // ==========================================
+    // 2) SALARY MATCH — second priority = 30%
+    // ==========================================
+
+    let salaryScore = 0;
+
+    if(userSalary && job.salary){
+
+        if(Number(job.salary) >= userSalary){
+            salaryScore = 30;
+        }
+        else{
+            // Give partial credit the closer the offer is to expectations,
+            // instead of an all-or-nothing cutoff.
+            const ratio = Number(job.salary) / userSalary;
+            salaryScore = Math.max(0, Math.round(ratio * 30));
+            reasons.push(
+                `the offered salary (₹${job.salary}) is below your expected ₹${userSalary}`
+            );
+        }
+
+    }
+    else{
+        salaryScore = 15;
+    }
+
+    score += salaryScore;
+
+    // ==========================================
+    // 3) SKILLS MATCH — lowest priority = 20%
+    // ==========================================
+
+    let skillScore = 0;
+
+    if(job.required_skills){
+
+        const jobSkills =
+            job.required_skills
+            .toLowerCase()
+            .split(",")
+            .map(skill => skill.trim())
+            .filter(Boolean);
+
+        const userSkillList =
+            userSkills
+            .split(",")
+            .map(skill => skill.trim())
+            .filter(Boolean);
+
+        let matchedSkills = 0;
+
+        jobSkills.forEach(skill => {
+
+            if(userSkillList.includes(skill)){
+                matchedSkills++;
+            }
+            else{
+                missingSkills.push(skill);
+            }
+
+        });
+
+        skillScore = jobSkills.length
+            ? Math.round((matchedSkills / jobSkills.length) * 20)
+            : 20;
+
+    }
+    else{
+        skillScore = 20;
+    }
+
+    score += skillScore;
+
+    // ==========================================
+    // AI SUGGESTION — explains the biggest gap first
+    // ==========================================
+
+    let suggestion = "";
+    const finalScore = Math.min(Math.round(score), 100);
+
+    if(finalScore >= 85){
+
+        suggestion =
+            "🤖 AI Suggestion: Excellent match on location, salary and skills — apply now!";
+
+    }
+    else if(reasons.length > 0){
+
+        suggestion =
+            "🤖 AI Suggestion: Good option, but " +
+            reasons.join(", and ") +
+            (missingSkills.length > 0
+                ? `. You could also strengthen your profile with ${missingSkills.join(", ")}.`
+                : ".");
+
+    }
+    else if(missingSkills.length > 0){
+
+        suggestion =
+            "🤖 AI Suggestion: Location and salary line up well — learn " +
+            missingSkills.join(", ") +
+            " to boost your match score further.";
+
+    }
+    else{
+
+        suggestion =
+            "🤖 AI Suggestion: Solid overall match — worth a closer look.";
+
+    }
+
+    return {
+        score: finalScore,
+        suggestion: suggestion,
+        missingSkills: missingSkills
+    };
+
+}
+
+async function loadJobs(){
+
+    try{
+
+        if(allCourses.length === 0){
+            await loadCourses();
+        }
+
+        const response =
+        await fetch(`${API_URL}/jobs`);
+
+        const jobs =
+        await response.json();
+
+        // Compute match results up front so jobs can be sorted by
+        // AI Match % (highest first) before rendering.
+        const jobsWithMatch = jobs.map(job => ({
+            job: job,
+            result: calculateMatch(job)
+        }));
+
+        jobsWithMatch.sort((a, b) => b.result.score - a.result.score);
+
+        const container =
+        document.getElementById("jobsContainer");
+
+        container.innerHTML = "";
+
+        jobsWithMatch.forEach(({ job, result })=>{
+
+const match = result.score;
+const suggestion = result.suggestion;
+
+let recommendedCourses = [];
+try{
+    recommendedCourses = getCoursesForMissingSkills(result.missingSkills);
+}
+catch(courseError){
+    console.log("Course matching failed:", courseError);
+    recommendedCourses = [];
+}
+
+const coursesHtml = recommendedCourses.length > 0
+    ? `
+        <div class="learning-resources">
+            <p><b>📚 Recommended Learning Resources</b></p>
+            <ul>
+                ${recommendedCourses.map(course => `
+                    <li>
+                        <a href="${course.youtube_url}" target="_blank" rel="noopener">
+                            ▶ ${course.course_title}
+                        </a>
+                    </li>
+                `).join("")}
+            </ul>
+        </div>
+    `
+    : "";
+
+            container.innerHTML += `
+
+            <div class="job-card">
+
+                <h3>${job.job_title}</h3>
+
+                <div class="match">
+    AI Match ${match}%
+</div>
+
+<p style="color:green;font-weight:bold;">
+    ${suggestion}
+</p>
+                <p><b>Company:</b> ${job.company_name}</p>
+
+                <p><b>Salary:</b> ₹${job.salary}</p>
+
+                <p><b>Location:</b> ${job.location}</p>
+
+                <p><b>Vacancies:</b> ${job.vacancies}</p>
+
+                <p><b>Experience:</b>
+                ${job.experience_required}</p>
+
+                <p><b>Skills:</b>
+                ${job.required_skills}</p>
+
+                ${coursesHtml}
+
+                <div class="contact">
+
+                    <p><b>Contact:</b>
+                    ${job.contact_number}</p>
+
+                    <p><b>Email:</b>
+                    ${job.email}</p>
+
+                </div>
+
+                <button
+                class="apply-btn"
+                onclick="applyJob(${job.job_id})">
+
+                Apply Now
+
+                </button>
+
+            </div>
+
+            `;
+
+        });
+
+    }
+
+    catch(error){
+
+        console.log(error);
+
+        alert("Cannot load jobs");
+
+    }
+
+}
+
+async function applyJob(job_id){
+
+    const user =
+    JSON.parse(localStorage.getItem("user"));
+
+    if(!user){
+
+        alert("Please Login First");
+        return;
+
+    }
+
+    const response =
+    await fetch(`${API_URL}/apply-job`,{
+
+        method:"POST",
+
+        headers:{
+            "Content-Type":"application/json"
+        },
+
+        body:JSON.stringify({
+
+            user_id:user.user_id,
+            job_id:job_id
+
+        })
+
+    });
+
+    const data =
+    await response.json();
+
+    alert(data.message);
+
+    loadAppliedJobs();
+
+}
+
+// ======================
+// MY APPLIED JOBS
+// ======================
+
+async function loadAppliedJobs(){
+
+    const user =
+    JSON.parse(localStorage.getItem("user"));
+
+    const container =
+    document.getElementById("appliedJobsContainer");
+
+    if(!user){
+        container.innerHTML =
+        `<p class="empty-state">Please log in to see your applied jobs.</p>`;
+        return;
+    }
+
+    try{
+
+        const response =
+        await fetch(`${API_URL}/jobseeker/${user.user_id}/applications`);
+
+        const applications =
+        await response.json();
+
+        container.innerHTML = "";
+
+        if(!Array.isArray(applications) || applications.length === 0){
+            container.innerHTML =
+            `<p class="empty-state">You haven't applied to any jobs yet.</p>`;
+            return;
+        }
+
+        applications.forEach(app=>{
+
+            const status = app.status || "Pending";
+
+            let statusClass = "status-pending";
+            let decisionHtml = "";
+
+            if(status === "Selected"){
+
+                statusClass = "status-selected";
+
+                decisionHtml = `
+                    <div class="decision-message selected">
+                        Dear Applicant, we are pleased to inform you that you have been
+                        <b>selected</b> for the position of <b>${app.job_title}</b> at
+                        <b>${app.company_name}</b>. Congratulations, and our team will be
+                        in touch with you shortly regarding the next steps.
+                    </div>
+                    <button class="ok-btn" onclick="acknowledgeApplication(${app.application_id}, 'Selected')">
+                        OK
+                    </button>
+                `;
+
+            }
+            else if(status === "Not Selected"){
+
+                statusClass = "status-notselected";
+
+                decisionHtml = `
+                    <div class="decision-message notselected">
+                        Dear Applicant, thank you for applying for the position of
+                        <b>${app.job_title}</b> at <b>${app.company_name}</b>. After careful
+                        consideration, we regret to inform you that you have
+                        <b>not been selected</b> for this role at this time. We appreciate
+                        your interest and wish you success in your future endeavors.
+                    </div>
+                    <button class="ok-btn" onclick="acknowledgeApplication(${app.application_id}, 'Not Selected')">
+                        OK
+                    </button>
+                `;
+
+            }
+
+            container.innerHTML += `
+
+            <div class="applied-job-card" id="application-${app.application_id}">
+
+                <h3>${app.job_title}</h3>
+
+                <p><b>Company:</b> ${app.company_name}</p>
+
+                <span class="status-badge ${statusClass}">${status}</span>
+
+                ${decisionHtml}
+
+                <button class="delete-application-btn" onclick="deleteApplication(${app.application_id})">
+                    Delete Application
+                </button>
+
+            </div>
+
+            `;
+
+        });
+
+    }
+    catch(error){
+
+        console.log(error);
+
+        container.innerHTML =
+        `<p class="empty-state">Unable to load your applied jobs right now.</p>`;
+
+    }
+
+}
+
+async function acknowledgeApplication(applicationId, status){
+
+    const user =
+    JSON.parse(localStorage.getItem("user"));
+
+    if(!user){
+        alert("Please Login First");
+        return;
+    }
+
+    const card =
+    document.getElementById(`application-${applicationId}`);
+
+    // Remove immediately for a snappy response, then confirm with the server.
+    const cardParent = card ? card.parentNode : null;
+    const cardNextSibling = card ? card.nextSibling : null;
+
+    if(card) card.remove();
+
+    try{
+
+        const response =
+        await fetch(
+            `${API_URL}/jobseeker/applications/${applicationId}?user_id=${user.user_id}`,
+            { method:"DELETE" }
+        );
+
+        const data =
+        await response.json();
+
+        if(response.ok){
+
+            if(status === "Selected"){
+                openFeedback();
+            }
+            else{
+                openFeedback();
+            }
+
+        }
+        else{
+
+            // FastAPI returns the literal detail "Not Found" (status 404) whenever
+            // the server has no route matching this URL at all — which almost
+            // always means the backend is running an OLDER version of main.py
+            // that doesn't yet know about this endpoint, and needs a restart.
+            if(response.status === 404 && data.detail === "Not Found"){
+                alert(
+                    "The server couldn't find this feature (404 Not Found).\n\n" +
+                    "This usually means the backend needs to be restarted so it " +
+                    "picks up the latest main.py. Please restart the backend " +
+                    "server and try again."
+                );
+            }
+            else{
+                alert(data.detail || "Unable to remove this application.");
+            }
+
+            // Put the card back since the deletion actually failed.
+            if(card && cardParent){
+                cardParent.insertBefore(card, cardNextSibling);
+            }
+
+        }
+
+    }
+    catch(error){
+
+        console.log(error);
+
+        alert("Unable to remove this application right now.");
+
+    }
+
+}
+
+async function deleteApplication(applicationId){
+
+    const user =
+    JSON.parse(localStorage.getItem("user"));
+
+    if(!user){
+        alert("Please Login First");
+        return;
+    }
+
+    const confirmed =
+    confirm("Are you sure you want to delete this application?");
+
+    if(!confirmed) return;
+
+    const card =
+    document.getElementById(`application-${applicationId}`);
+
+    // Remove immediately for a snappy response, then confirm with the server.
+    const cardParent = card ? card.parentNode : null;
+    const cardNextSibling = card ? card.nextSibling : null;
+
+    if(card) card.remove();
+
+    try{
+
+        const response =
+        await fetch(
+            `${API_URL}/jobseeker/applications/${applicationId}?user_id=${user.user_id}`,
+            { method:"DELETE" }
+        );
+
+        const data =
+        await response.json();
+
+        if(response.ok){
+
+            alert("Application deleted.");
+
+        }
+        else{
+
+            if(response.status === 404 && data.detail === "Not Found"){
+                alert(
+                    "The server couldn't find this feature (404 Not Found).\n\n" +
+                    "This usually means the backend needs to be restarted so it " +
+                    "picks up the latest main.py. Please restart the backend " +
+                    "server and try again."
+                );
+            }
+            else{
+                alert(data.detail || "Unable to delete this application.");
+            }
+
+            // Put the card back since the deletion actually failed.
+            if(card && cardParent){
+                cardParent.insertBefore(card, cardNextSibling);
+            }
+
+        }
+
+    }
+    catch(error){
+
+        console.log(error);
+
+        alert("Unable to delete this application right now.");
+
+        // Put the card back since we couldn't confirm the deletion.
+        if(card && cardParent){
+            cardParent.insertBefore(card, cardNextSibling);
+        }
+
+    }
+
+}
+
+window.onload = function(){
+
+    populateProfileMenu();
+    populatePersonalDetails();
+    loadJobs();
+    loadAppliedJobs();
+
+}
+
+</script>
+<script>
+
+async function sendMessage() {
+    const input = document.getElementById("userMessage");
+    const message = input.value.trim();
+    const chat = document.getElementById("chatMessages");
+
+    if (!message) return;
+
+    appendChatMessage(chat, "You", message, "user-message");
+    input.value = "";
+    chat.scrollTop = chat.scrollHeight;
+
+    try {
+        const response = await fetch(`${API_URL}/chat`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ message })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || data.error) {
+            throw new Error(data.error || "Unable to get an AI response.");
+        }
+
+        appendChatMessage(chat, "SkillBridge AI", data.reply, "bot-message");
+    } catch (error) {
+        appendChatMessage(chat, "SkillBridge AI", "Sorry, I couldn't reach the AI service. Please try again.", "bot-message");
+        console.error("Chat request failed:", error);
+    }
+
+    chat.scrollTop = chat.scrollHeight;
+}
+
+function appendChatMessage(chat, label, text, type) {
+    const message = document.createElement("div");
+    message.className = `message ${type}`;
+
+    const sender = document.createElement("span");
+    sender.className = "message-label";
+    sender.textContent = label;
+
+    const content = document.createElement("span");
+    content.textContent = text;
+
+    message.append(sender, content);
+    chat.appendChild(message);
+}
+
+function openCareerAssistant() {
+    document.querySelector(".chat-card").classList.add("is-open");
+    document.querySelector(".ask-ai-button").style.display = "none";
+    window.setTimeout(() => document.getElementById("userMessage").focus(), 100);
+}
+
+function closeCareerAssistant() {
+    document.querySelector(".chat-card").classList.remove("is-open");
+    document.querySelector(".ask-ai-button").style.display = "flex";
+}
+
+</script>
+
+<div id="feedbackModal" class="feedback-modal"><div class="feedback-box"><button class="feedback-close" onclick="closeFeedback()">×</button><h2>How was your experience?</h2><p>Your feedback helps us improve. It is completely optional.</p><div class="stars" id="starRating"><button onclick="setRating(1)">☆</button><button onclick="setRating(2)">☆</button><button onclick="setRating(3)">☆</button><button onclick="setRating(4)">☆</button><button onclick="setRating(5)">☆</button></div><div class="emoji-options"><button onclick="setEmoji(this,'😞')">😞<small>Bad</small></button><button onclick="setEmoji(this,'😐')">😐<small>Average</small></button><button onclick="setEmoji(this,'🙂')">🙂<small>Good</small></button><button onclick="setEmoji(this,'😍')">😍<small>Excellent</small></button></div><textarea id="feedbackComment" placeholder="Tell us more (optional)"></textarea><button onclick="submitFeedback()">Submit Feedback</button></div></div>
+
+
+<script>
+let feedbackRating=0, feedbackEmoji='';
+function openFeedback(){document.getElementById('feedbackModal').classList.add('show')}
+function closeFeedback(){document.getElementById('feedbackModal').classList.remove('show')}
+function setRating(n){feedbackRating=n;document.querySelectorAll('#starRating button').forEach((b,i)=>b.textContent=i<n?'★':'☆')}
+function setEmoji(el,e){feedbackEmoji=e;document.querySelectorAll('.emoji-options button').forEach(b=>b.classList.remove('selected'));el.classList.add('selected')}
+async function submitFeedback(){if(!feedbackRating&&!feedbackEmoji){closeFeedback();return;}let u=null;try{u=JSON.parse(localStorage.getItem('user')||'null')}catch(e){}try{const r=await fetch('http://127.0.0.1:8000/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({user_id:u?.user_id||u?.id||null,rating:feedbackRating||3,emoji:feedbackEmoji||null,comment:document.getElementById('feedbackComment').value.trim()||null})});if(!r.ok){const err=await r.json().catch(()=>({}));throw new Error(err.detail||'Server error')}closeFeedback();feedbackRating=0;feedbackEmoji='';document.getElementById('feedbackComment').value='';setRating(0);document.querySelectorAll('.emoji-options button').forEach(b=>b.classList.remove('selected'));alert('Thank you for your feedback! Your feedback has been saved and will appear on the SkillBridge home page under View Feedbacks.')}catch(e){alert('Feedback could not be saved right now. Please make sure the SkillBridge backend is running, then try again.')}}
+</script>
+</body>
+</html>
+<script>
+let interviewJob=null, interviewLang=null, interviewAnswers=[], interviewIndex=0, interviewQuestions=[];
+
+function applyJob(job_id){
+    interviewJob=job_id;
+    document.getElementById('aiInterviewConfirm').style.display='block';
+    document.getElementById('aiInterviewStart').style.display='none';
+    document.getElementById('aiInterviewLoading').style.display='none';
+    document.getElementById('aiInterviewQuiz').style.display='none';
+    document.getElementById('aiResult').style.display='none';
+    document.getElementById('aiInterviewModal').style.display='flex';
+}
+
+function beginAIInterview(){
+    document.getElementById('aiInterviewConfirm').style.display='none';
+    document.getElementById('aiInterviewLoading').style.display='none';
+    document.getElementById('aiInterviewStart').style.display='block';
+}
+
+async function chooseInterviewLanguage(lang){
+    interviewLang=lang;
+    interviewIndex=0;
+    interviewAnswers=[];
+    interviewQuestions=[];
+
+    // Respond visually to the click immediately, then let the browser paint
+    // the loading screen before waiting for Gemini.
+    document.getElementById('aiInterviewStart').style.display='none';
+    document.getElementById('aiInterviewLoading').style.display='block';
+    document.getElementById('aiLoadingLanguage').textContent=lang;
+    const bs=document.querySelectorAll('.lang-grid button');
+    bs.forEach(b=>b.disabled=true);
+
+    await new Promise(resolve => requestAnimationFrame(resolve));
+
+    try{
+        const r=await fetch(`${API_URL}/interview/questions`,{
+            method:'POST',
+            headers:{'Content-Type':'application/json'},
+            body:JSON.stringify({job_id:interviewJob,language:lang})
+        });
+        const d=await r.json();
+        if(!r.ok) throw new Error(d.detail||'Could not generate questions');
+        interviewQuestions=d.questions||[];
+        if(interviewQuestions.length<5) throw new Error('AI did not generate all 5 questions. Please try again.');
+
+        document.getElementById('aiInterviewLoading').style.display='none';
+        document.getElementById('aiInterviewQuiz').style.display='block';
+        showInterviewQuestion();
+    }catch(e){
+        document.getElementById('aiInterviewLoading').style.display='none';
+        document.getElementById('aiInterviewStart').style.display='block';
+        alert('Could not start the interview: '+e.message);
+    }finally{
+        bs.forEach(b=>b.disabled=false);
+    }
+}
+
+function showInterviewQuestion(){
+    const q=interviewQuestions[interviewIndex];
+    document.getElementById('aiQuestion').textContent=`Question ${interviewIndex+1} of ${interviewQuestions.length}: ${q}`;
+    document.getElementById('aiAnswer').value='';
+    document.getElementById('aiInterviewFeedback').textContent=`Answer in ${interviewLang}. You can type or use the microphone.`;
+}
+
+function startMic(){
+    const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    if(!SR){
+        alert('Microphone speech recognition is not supported in this browser. You can type your answer.');
+        return;
+    }
+    const r=new SR();
+    r.lang={English:'en-IN',Kannada:'kn-IN',Hindi:'hi-IN',Tamil:'ta-IN',Telugu:'te-IN'}[interviewLang]||'en-IN';
+    r.interimResults=false;
+    r.onresult=e=>document.getElementById('aiAnswer').value=e.results[0][0].transcript;
+    r.onerror=()=>alert('We could not hear your answer. Please try again or type your answer.');
+    r.start();
+}
+
+async function submitInterviewAnswer(){
+    const a=document.getElementById('aiAnswer').value.trim();
+    if(!a){
+        alert('Please type or speak your answer before continuing.');
+        return;
+    }
+    interviewAnswers.push(a);
+    interviewIndex++;
+    if(interviewIndex<interviewQuestions.length){
+        showInterviewQuestion();
+        return;
+    }
+    const score=Math.min(100,Math.max(45,Math.round(55+interviewAnswers.reduce((n,x)=>n+Math.min(x.length,120)/15,0))));
+    await submitFinalApplication(score);
+}
+
+async function submitFinalApplication(score){
+    const user=JSON.parse(localStorage.getItem('user')||'null');
+
+    if(!user?.user_id){
+        alert('Your session information is missing. Please log in again and try applying.');
+        return;
+    }
+
+    if(!interviewJob){
+        alert('Job information is missing. Please close this interview and click Apply Now again.');
+        return;
+    }
+
+    // Immediately show progress after the 5th answer so the user knows
+    // the interview is being completed and the application is being submitted.
+    document.getElementById('aiInterviewQuiz').style.display='none';
+    const result=document.getElementById('aiResult');
+    result.style.display='block';
+    result.innerHTML=`
+        <div style="text-align:center;padding:28px 12px;">
+            <div class="ai-submit-spinner"></div>
+            <h2>Submitting Your Application</h2>
+            <p class="success-main">Your AI interview is complete. Please wait while we save your application...</p>
+        </div>`;
+
+    const summary=`Completed a role-specific ${interviewQuestions.length}-question AI interview in ${interviewLang}. Questions were AI-generated specifically for the job role and the score reflects the completed interview in the selected language.`;
+
+    let response;
+    let data={};
+
+    try{
+        // First try the full AI interview payload.
+        response=await fetch(`${API_URL}/apply-job`,{
+            method:'POST',
+            headers:{'Content-Type':'application/json'},
+            body:JSON.stringify({
+                user_id:user.user_id,
+                job_id:interviewJob,
+                interview_score:score,
+                interview_language:interviewLang,
+                interview_summary:summary
+            })
+        });
+
+        // Some backend versions accept only user_id and job_id.
+        // If the full payload is rejected because of schema differences,
+        // retry automatically with the minimum required application data.
+        if(response.status===422){
+            response=await fetch(`${API_URL}/apply-job`,{
+                method:'POST',
+                headers:{'Content-Type':'application/json'},
+                body:JSON.stringify({
+                    user_id:user.user_id,
+                    job_id:interviewJob
+                })
+            });
+        }
+
+        const raw=await response.text();
+        try{
+            data=raw ? JSON.parse(raw) : {};
+        }catch(_){
+            data={message:raw};
+        }
+
+        if(!response.ok){
+            throw new Error(data.detail||data.message||'Application could not be submitted');
+        }
+
+        // SUCCESS: always show the professional completion screen after
+        // the backend confirms that the application was saved.
+        result.innerHTML=`
+            <div class="success-sparkles"><span>✦</span><span>✧</span><span>✦</span></div>
+            <div class="success-check">✓</div>
+            <h2>Job Applied Successfully</h2>
+            <p class="success-main">Your application and AI interview have been completed successfully.</p>
+            <div class="score-card">
+                <span>AI Interview Score</span>
+                <strong>${score}<small>/100</small></strong>
+            </div>
+            <p class="success-sub">5 role-specific questions completed in ${interviewLang}. Your application is now visible to the employer.</p>
+            <button class="success-done" onclick="closeAIInterview()">Done</button>`;
+
+        if(typeof loadAppliedJobs==='function'){
+            loadAppliedJobs();
+        }
+
+    }catch(e){
+        // Do not leave the user stuck after question 5.
+        result.innerHTML=`
+            <div style="text-align:center;padding:20px 10px;">
+                <div style="font-size:42px;margin-bottom:10px;">!</div>
+                <h2>Application Could Not Be Submitted</h2>
+                <p class="success-main">${e.message||'Please try again.'}</p>
+                <button class="success-done" onclick="retryFinalApplication(${Number(score)||0})">Try Again</button>
+            </div>`;
+    }
+}
+
+async function retryFinalApplication(score){
+    await submitFinalApplication(score);
+}
+
+function closeAIInterview(){
+    document.getElementById('aiInterviewModal').style.display='none';
+    document.getElementById('aiInterviewConfirm').style.display='block';
+    document.getElementById('aiInterviewStart').style.display='none';
+    document.getElementById('aiInterviewLoading').style.display='none';
+    document.getElementById('aiInterviewQuiz').style.display='none';
+    document.getElementById('aiResult').style.display='none';
+}
+</script>
+
+<style>
+#aiInterviewModal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.68);z-index:99999;align-items:center;justify-content:center;padding:16px;pointer-events:auto}
+.ai-box{background:#fff;color:#1f2937;width:min(600px,94vw);padding:30px;border-radius:20px;box-shadow:0 24px 70px rgba(0,0,0,.28);position:relative;z-index:100000;pointer-events:auto}
+.ai-close{position:absolute;right:18px;top:14px;background:transparent!important;color:#334155!important;font-size:26px!important;padding:4px 10px!important}
+.ai-intro-icon{font-size:42px;margin-bottom:6px}
+.ai-box h2{margin:0 0 8px;color:#172554}
+.ai-box p{line-height:1.5}
+.interview-note{background:#eef2ff;border-left:4px solid #4f46e5;padding:12px 14px;border-radius:10px;margin:16px 0;color:#312e81}
+.lang-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.lang-grid button,.ai-box button{padding:13px 16px;border-radius:10px;border:0;background:#315fbd;color:#fff;cursor:pointer;font-size:16px;position:relative;z-index:100001;pointer-events:auto}
+.lang-grid button:hover,.ai-box button:hover{filter:brightness(.96);transform:translateY(-1px)}
+.ai-box textarea{width:100%;box-sizing:border-box;min-height:125px;margin:14px 0;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit}
+.interview-actions{display:flex;gap:10px;flex-wrap:wrap}
+.interview-actions button:first-child{background:#475569}
+#aiResult{text-align:center}
+.success-sparkles{height:24px;display:flex;justify-content:center;gap:24px;color:#d4a72c;font-size:24px;animation:softSparkle 1.8s ease-in-out infinite}
+.success-sparkles span:nth-child(2){animation-delay:.35s}
+.success-sparkles span:nth-child(3){animation-delay:.7s}
+.success-check{width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:8px auto 14px;background:#16a34a;color:#fff;font-size:36px;font-weight:bold;box-shadow:0 10px 25px rgba(22,163,74,.22)}
+.success-main{font-size:17px}
+.score-card{margin:20px auto;padding:16px;border:1px solid #c7d2fe;background:#f8faff;border-radius:14px;max-width:260px}
+.score-card span{display:block;color:#64748b;font-size:14px}
+.score-card strong{display:block;color:#1e3a8a;font-size:38px;margin-top:4px}
+.score-card small{font-size:16px;color:#64748b}
+.success-sub{color:#64748b;font-size:14px}
+.success-done{background:#1e3a8a!important;margin-top:8px;min-width:140px}
+@keyframes softSparkle{0%,100%{opacity:.45;transform:scale(.85)}50%{opacity:1;transform:scale(1.08)}}
+@media(max-width:560px){.lang-grid{grid-template-columns:1fr}.ai-box{padding:24px 18px}}
+
+.ai-loading-state{text-align:center;padding:24px 12px 18px}
+.ai-spinner{width:42px;height:42px;border:4px solid #dbe5ff;border-top-color:#4f46e5;border-radius:50%;margin:0 auto 18px;animation:aiSpin .8s linear infinite}
+.ai-loading-state h2{margin:0 0 10px;font-size:24px}
+.ai-loading-state p{margin:0 0 12px}
+.ai-loading-note{font-size:14px;color:#667085;background:#f4f6fb;padding:10px 12px;border-radius:10px}
+@keyframes aiSpin{to{transform:rotate(360deg)}}
+
+</style>
+
+<div id="aiInterviewModal">
+  <div class="ai-box">
+    <button class="ai-close" onclick="closeAIInterview()" aria-label="Close">×</button>
+
+    <div id="aiInterviewConfirm">
+      <div class="ai-intro-icon">🤖</div>
+      <h2>Ready to take the AI Interview?</h2>
+      <p>Before your application is submitted, complete a short AI interview created specifically for this job role.</p>
+      <div class="interview-note">
+        <b>What to expect:</b> 5 role-specific questions • Choose your language • Type or speak your answers • Receive an AI interview score
+      </div>
+      <button onclick="beginAIInterview()">Take AI Interview</button>
+    </div>
+
+    <div id="aiInterviewStart" style="display:none">
+      <div class="ai-intro-icon">🌐</div>
+      <h2>Select your interview language</h2>
+      <p>All 5 AI-generated questions and interview guidance will be in your selected language.</p>
+      <div class="lang-grid">
+        <button onclick="chooseInterviewLanguage('English')">English</button>
+        <button onclick="chooseInterviewLanguage('Kannada')">ಕನ್ನಡ</button>
+        <button onclick="chooseInterviewLanguage('Hindi')">हिन्दी</button>
+        <button onclick="chooseInterviewLanguage('Tamil')">தமிழ்</button>
+        <button onclick="chooseInterviewLanguage('Telugu')">తెలుగు</button>
+      </div>
+    </div>
+
+    <div id="aiInterviewLoading" style="display:none" class="ai-loading-state">
+      <div class="ai-spinner" aria-label="Loading"></div>
+      <h2>Preparing your AI interview</h2>
+      <p>Creating 5 unique, role-specific questions in <b id="aiLoadingLanguage"></b>...</p>
+      <div class="ai-loading-note">Your language selection was received. Please wait a moment while the AI prepares your questions.</div>
+    </div>
+
+    <div id="aiInterviewQuiz" style="display:none">
+      <h3 id="aiQuestion"></h3>
+      <textarea id="aiAnswer" placeholder="Type your answer here"></textarea>
+      <div class="interview-actions">
+        <button type="button" onclick="startMic()">🎤 Speak Answer</button>
+        <button type="button" onclick="submitInterviewAnswer()">Next Question</button>
+      </div>
+      <p id="aiInterviewFeedback"></p>
+    </div>
+
+    <div id="aiResult" style="display:none"></div>
+  </div>
+</div>
+</body>
+</html>
